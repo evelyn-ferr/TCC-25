@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-perfilfamiliar.css">
+    <title>Perfil do Familiar - CuidarBem</title>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🏥 CuidarBem</div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#historico">Histórico</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="user-info">
+                <span>👩🏽 Julia Silva (Filha)</span>
+                <button onclick="logout()" style="background: none; border: none; color: white; cursor: pointer;">🚪</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-content">
+        <div class="welcome-section">
+            <h1 class="welcome-title">Bem-vinda, Julia!</h1>
+            <p>Acompanhe aqui todas as informações sobre o tratamento de <strong>Maria Santos</strong></p>
+        </div>
+
+        <div class="patient-info">
+            <div class="info-card">
+                <div class="card-header">
+                    <span class="card-icon">👩‍⚕️</span>
+                    Informações da Paciente
+                </div>
+                <div class="card-content">
+                    <p><strong>Nome:</strong> Maria Santos</p>
+                    <p><strong>Idade:</strong> 78 anos</p>
+                    <p><strong>Diagnóstico:</strong> Diabetes Tipo 2, Hipertensão</p>
+                    <p><strong>Médico Responsável:</strong> Dr. João Silva</p>
+                    <span class="status-badge status-ativo">Tratamento Ativo</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-header">
+                    <span class="card-icon">📅</span>
+                    Próxima Consulta
+                </div>
+                <div class="card-content">
+                    <p><strong>Data:</strong> 28/08/2025</p>
+                    <p><strong>Horário:</strong> 14:30</p>
+                    <p><strong>Tipo:</strong> Consulta de Rotina</p>
+                    <p><strong>Profissional:</strong> Enfª. Ana Costa</p>
+                    <span class="status-badge status-agendado">Agendada</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-header">
+                    <span class="card-icon">💊</span>
+                    Medicamentos Atuais
+                </div>
+                <div class="card-content">
+                    <p>• Metformina 850mg - 2x/dia</p>
+                    <p>• Losartana 50mg - 1x/dia</p>
+                    <p>• Sinvastatina 20mg - 1x/dia</p>
+                    <p><strong>Próxima administração:</strong> 18:00</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-header">
+                    <span class="card-icon">📊</span>
+                    Sinais Vitais (Hoje)
+                </div>
+                <div class="card-content">
+                    <p><strong>Pressão:</strong> 130/85 mmHg</p>
+                    <p><strong>Glicose:</strong> 142 mg/dL</p>
+                    <p><strong>Temperatura:</strong> 36.5°C</p>
+                    <p><strong>Peso:</strong> 75 kg</p>
+                    <span class="status-badge status-ativo">Estável</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="emergency-contact">
+            <h3>🚨 Contato de Emergência</h3>
+            <p>Em caso de urgência, entre em contato imediatamente</p>
+            <button class="emergency-btn" onclick="callEmergency()">📞 (17) 9914-08891</button>
+        </div>
+
+        <div class="quick-actions">
+            <button class="action-btn" onclick="openModal('agenda')">
+                <span>📅</span> Ver Agenda Completa
+            </button>
+            <button class="action-btn" onclick="openModal('medicamentos')">
+                <span>💊</span> Controle de Medicamentos
+            </button>
+            <button class="action-btn" onclick="openModal('exames')">
+                <span>🔬</span> Resultados de Exames
+            </button>
+            <button class="action-btn" onclick="openModal('comunicacao')">
+                <span>💬</span> Falar com Equipe
+            </button>
+            <button class="action-btn" onclick="openModal('relatorios')">
+                <span>📋</span> Relatórios Médicos
+            </button>
+            <button class="action-btn" onclick="openModal('orientacoes')">
+                <span>📖</span> Orientações de Cuidado
+            </button>
+        </div>
+
+        <div class="timeline">
+            <h2 style="margin-bottom: 1.5rem; color: #a40a3b;">📋 Atividades Recentes</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">💊</div>
+                <div class="timeline-content">
+                    <h4>Medicação Administrada</h4>
+                    <div class="timeline-date">Hoje, 08:00</div>
+                    <p>Metformina 850mg administrada pela cuidadora Ana. Paciente sem reações adversas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">📊</div>
+                <div class="timeline-content">
+                    <h4>Sinais Vitais Verificados</h4>
+                    <div class="timeline-date">Hoje, 07:30</div>
+                    <p>PA: 130/85 mmHg, Glicose: 142 mg/dL. Valores dentro do esperado para o quadro.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">👨‍⚕️</div>
+                <div class="timeline-content">
+                    <h4>Visita Médica</h4>
+                    <div class="timeline-date">Ontem, 15:00</div>
+                    <p>Dr. Carlos realizou consulta de rotina. Paciente estável, mantido tratamento atual.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">🔬</div>
+                <div class="timeline-content">
+                    <h4>Exame Realizado</h4>
+                    <div class="timeline-date">23/08/2025</div>
+                    <p>Hemograma completo - Resultados dentro da normalidade. Relatório disponível no sistema.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body">
+                
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <div id="notification-text"></div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            
+            let content = '';
+            
+            switch(type) {
+                case 'agenda':
+                    content = `
+                        <h2>📅 Agenda Completa</h2>
+                        <div style="margin-top: 1rem;">
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>28/08/2025 - 14:30</h4>
+                                <p><strong>Consulta de Enfermagem</strong></p>
+                                <p>Enfª. Ana Costa - Verificação de sinais vitais e medicação</p>
+                            </div>
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>02/09/2025 - 10:00</h4>
+                                <p><strong>Consulta Médica</strong></p>
+                                <p>Dr. Carlos Santos - Avaliação mensal</p>
+                            </div>
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>05/09/2025 - 08:00</h4>
+                                <p><strong>Coleta de Exames</strong></p>
+                                <p>Técnica Laura - Coleta de sangue para hemograma</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'medicamentos':
+                    content = `
+                        <h2>💊 Controle de Medicamentos</h2>
+                        <div style="margin-top: 1rem;">
+                            <h3>Medicamentos do Dia</h3>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <p><strong>08:00 ✅</strong> Metformina 850mg (Administrado)</p>
+                                <p><strong>12:00 ✅</strong> Losartana 50mg (Administrado)</p>
+                                <p><strong>18:00 ⏰</strong> Metformina 850mg (Pendente)</p>
+                                <p><strong>22:00 ⏰</strong> Sinvastatina 20mg (Pendente)</p>
+                            </div>
+                            <h3>Observações</h3>
+                            <p>Administrar com alimentos. Em caso de esquecimento, não dobrar a dose.</p>
+                        </div>
+                    `;
+                    break;
+                case 'exames':
+                    content = `
+                        <h2>🔬 Resultados de Exames</h2>
+                        <div style="margin-top: 1rem;">
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>Hemograma Completo - 23/08/2025</h4>
+                                <p><strong>Status:</strong> ✅ Normal</p>
+                                <p><strong>Observações:</strong> Todos os parâmetros dentro da normalidade</p>
+                                <button style="background: #a40a3b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Baixar PDF</button>
+                            </div>
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>Glicemia de Jejum - 20/08/2025</h4>
+                                <p><strong>Resultado:</strong> 145 mg/dL</p>
+                                <p><strong>Status:</strong> ⚠️ Levemente elevado</p>
+                                <button style="background: #a40a3b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Baixar PDF</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'comunicacao':
+                    content = `
+                        <h2>💬 Comunicação com a Equipe</h2>
+                        <div style="margin-top: 1rem;">
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <h4>Mensagens Recentes</h4>
+                                <div style="border-left: 3px solid #a40a3b; padding-left: 1rem; margin: 1rem 0;">
+                                    <p><strong>Dr. Carlos Santos</strong> - Hoje, 09:30</p>
+                                    <p>"Paciente está respondendo bem ao tratamento. Mantenham os cuidados atuais."</p>
+                                </div>
+                                <div style="border-left: 3px solid #28a745; padding-left: 1rem; margin: 1rem 0;">
+                                    <p><strong>Enfª. Ana Costa</strong> - Ontem, 16:00</p>
+                                    <p>"Medicação administrada conforme prescrição. Paciente sem queixas."</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h4>Enviar Nova Mensagem</h4>
+                                <textarea placeholder="Digite sua mensagem..." style="width: 100%; height: 100px; margin: 0.5rem 0; padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd;"></textarea>
+                                <button style="background: #a40a3b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Enviar</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'relatorios':
+                    content = `
+                        <h2>📋 Relatórios Médicos</h2>
+                        <div style="margin-top: 1rem;">
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>Relatório Mensal - Agosto/2025</h4>
+                                <p><strong>Período:</strong> 01/08 a 31/08/2025</p>
+                                <p><strong>Resumo:</strong> Paciente mantém quadro estável com boa aderência ao tratamento</p>
+                                <button style="background: #a40a3b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Baixar Relatório</button>
+                            </div>
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                                <h4>Evolução do Tratamento</h4>
+                                <p><strong>Última atualização:</strong> 22/08/2025</p>
+                                <p><strong>Status:</strong> Paciente respondendo positivamente ao tratamento</p>
+                                <button style="background: #a40a3b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Ver Detalhes</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'orientacoes':
+                    content = `
+                        <h2>📖 Orientações de Cuidado</h2>
+                        <div style="margin-top: 1rem;">
+                            <div style="background: #e7f3ff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <h4>🍽️ Orientações Alimentares</h4>
+                                <ul>
+                                    <li>Manter dieta com baixo teor de açúcar</li>
+                                    <li>Evitar alimentos processados</li>
+                                    <li>Aumentar consumo de fibras</li>
+                                    <li>Hidratação adequada (8 copos d'água/dia)</li>
+                                </ul>
+                            </div>
+                            <div style="background: #f0f8ff; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <h4>💊 Cuidados com Medicação</h4>
+                                <ul>
+                                    <li>Administrar sempre nos horários corretos</li>
+                                    <li>Observar possíveis reações adversas</li>
+                                    <li>Não interromper o tratamento sem orientação médica</li>
+                                    <li>Manter medicamentos em local seguro</li>
+                                </ul>
+                            </div>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <h4>⚠️ Sinais de Alerta</h4>
+                                <ul>
+                                    <li>Pressão muito alta (>160/100)</li>
+                                    <li>Glicose muito elevada (>250 mg/dL)</li>
+                                    <li>Sintomas de hipoglicemia</li>
+                                    <li>Qualquer mal-estar súbito</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function callEmergency() {
+            showNotification('Chamando número de emergência...', 'info');
+
+            setTimeout(() => {
+                window.open('tel:+5517991408891');
+            }, 1000);
+        }
+
+        function logout() {
+            if(confirm('Tem certeza que deseja sair?')) {
+                showNotification('Saindo do sistema...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login-familiar.html';
+                }, 2000);
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            
+            if(type === 'info') {
+                notification.style.background = 'linear-gradient(45deg, #007bff, #0056b3)';
+            } else if(type === 'warning') {
+                notification.style.background = 'linear-gradient(45deg, #ffc107, #e0a800)';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        setInterval(() => {
+            const now = new Date();
+            const hour = now.getHours();
+            
+            if(hour === 18 && now.getMinutes() === 0) {
+                showNotification('⏰ Horário da medicação: Metformina 850mg', 'warning');
+            }
+            if(hour === 22 && now.getMinutes() === 0) {
+                showNotification('⏰ Horário da medicação: Sinvastatina 20mg', 'warning');
+            }
+        }, 60000); 
+
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('Bem-vinda ao painel do familiar! 👋');
+        });
+    </script>
+</body>
+</html>
