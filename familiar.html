@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuidarBem - Área para Cuidadores e Familiares</title>
+    <link rel="stylesheet" href="style-familiar.css">
+    <a href="familiar-script.js" class="cta-button">Perfil Familiar</a>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🏥 CuidarBem</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Voltar ao Site</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Área para Cuidadores e Familiares</h1>
+            <p>Acompanhe o tratamento, agenda e receba orientações sobre o paciente</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="login-container">
+            <div class="login-section">
+                <h2>Acesso para Familiares</h2>
+                <p>Faça login para acompanhar o tratamento do seu ente querido, visualizar a agenda de consultas e receber orientações da equipe médica.</p>
+                
+                <form id="loginFamiliar">
+                    <div class="form-group">
+                        <label for="emailFamiliar">Email</label>
+                        <input type="email" id="emailFamiliar" required placeholder="seu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senhaFamiliar">Senha</label>
+                        <input type="password" id="senhaFamiliar" required placeholder="Sua senha">
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Acessar como Familiar</button>
+                </form>
+            </div>
+            
+            <div class="login-section">
+                <h2>Acesso para Cuidadores</h2>
+                <p>Profissionais cadastrados podem acessar os prontuários, registrar evoluções e receber orientações da equipe médica.</p>
+                
+                <form id="loginCuidador">
+                    <div class="form-group">
+                        <label for="emailCuidador">Email Profissional</label>
+                        <input type="email" id="emailCuidador" required placeholder="profissional@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senhaCuidador">Senha</label>
+                        <input type="password" id="senhaCuidador" required placeholder="Sua senha">
+                    </div>
+                    
+                    <button type="submit" class="login-btn" style="background: linear-gradient(45deg, #d7285f, #e88dc5);">Acessar como Cuidador</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section id="beneficios" class="features">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Benefícios da Área Exclusiva</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Agenda Compartilhada</h3>
+                    <p>Acompanhe todas as consultas e visitas agendadas em tempo real, com lembretes automáticos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Prontuário Digital</h3>
+                    <p>Acesse o histórico médico completo, incluindo receitas, exames e evoluções.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Comunicação Direta</h3>
+                    <p>Tire dúvidas e receba orientações diretamente da equipe médica responsável.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Acesso Mobile</h3>
+                    <p>Disponível 24h por dia em qualquer dispositivo com internet.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Segurança de Dados</h3>
+                    <p>Todas as informações são criptografadas e protegidas conforme as normas de privacidade.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Perfil Familiar</h3>
+                    <p>Vários familiares podem ter acesso ao mesmo paciente, com diferentes níveis de permissão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" style="padding: 60px 0; background: linear-gradient(rgba(164, 10, 59, 0.8), rgba(255, 211, 243, 0.8)); color: white; text-align: center;">
+        <div class="container">
+            <h2>Precisa de Ajuda?</h2>
+            <p style="font-size: 1.2rem; margin: 1rem 0;">📱 (17) 9914-08891 | 📧 suporte@cuidarbem.com.br</p>
+            <p>Nosso time de suporte está disponível de segunda a sexta, das 8h às 18h</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CuidarBem - Atendimento Domiciliar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('loginFamiliar').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            window.location.href = "perfil-familiar.html"; 
+        });
+    
+        document.getElementById('loginCuidador').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            window.location.href = "perfil-cuidador.html"; 
+        });
+    </script>
+
+</body>
+</html>
